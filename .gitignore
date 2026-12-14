@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+*.blend[0-9]*
+*.log
+.env*
+__pycache__/
+review/*
+!review/entrance.jpg
+!review/end.jpg
+!review/franks.jpg
