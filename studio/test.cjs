@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const assert=require('assert');
  page.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,240))});
  await page.goto('http://127.0.0.1:8742');await page.waitForSelector('body.loaded');
  const snap=async n=>page.screenshot({path:'review/'+n+'.jpg',type:'jpeg',quality:91});
- await page.click('#intro .sound');await page.waitForFunction(()=>hall.currentTime>0);console.log('Audio playing');await page.click('#intro .sound');
+ await page.click('#tourOverlay .sound');await page.waitForFunction(()=>hall.currentTime>0);console.log('Audio playing');await page.click('#tourOverlay .sound');
  await page.click('#playTour');await page.waitForTimeout(5200);await snap('turn');await page.waitForTimeout(5000);await snap('end');
  await page.waitForSelector('#guideDialog[open]');await page.click('#guideClose');
  console.log('No demo selections',await page.evaluate(()=>[draft.decisions.length,draft.rooms.flatMap(x=>x.slots).every(i=>i===null),hall.paused]));

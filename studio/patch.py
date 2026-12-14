@@ -11,7 +11,7 @@ replace('</head>','<link rel="icon" href="data:,"><link rel="stylesheet" href="m
 replace('<body><main>','''<body><main>''')
 replace('<div class="controls">','''<div class="controls"><button id="tour">סיור פתיחה</button><button class="sound" aria-pressed="false">צליל כבוי</button>''')
 replace('<div id="pins"></div>','''<div id="pins"></div>
-<div id="intro" dir="rtl">
+<div id="tourOverlay" dir="rtl">
 <div id="welcome"><div class="kicker">מבוא לימי הביניים המוקדמים</div><h1>מוזיאון המודלים<br>התיקופיים</h1>
 <p>חמש גלריות. ארבעה מוצגים בכל גלריה. איך תספרו את סיפור המעבר לימי הביניים?</p>
 <div class="row"><button id="playTour" disabled>המודל בטעינה…</button><button id="skipTour">כניסה ישירה</button></div></div>
@@ -95,4 +95,8 @@ replace("selectedSlot,seated,viewSize.w","selectedSlot,draft.rooms[roomId]?.slot
 replace("world.hidden=mapOpen;","world.hidden=mapOpen;")
 replace("let graphics=setupGraphics();","let graphics=setupGraphics();")
 
+replace("data.slots.forEach((item,slot)=>blockText(visit,slotNames[slot]+' · '+g.objects[item][1],g.objects[item][2]));", """data.slots.forEach((item,slot)=>{
+        visit.append(el('h3',slotNames[slot]+' · '+g.objects[item][1]),
+          el('p','מתוך קטלוג המוזיאון · '+g.objects[item][2],'catalogue-note'));
+      });""")
 Path('preview/index.html').write_text(html)

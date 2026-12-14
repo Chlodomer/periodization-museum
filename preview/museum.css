@@ -10,42 +10,62 @@ header{border-top:1px solid #aa8b58}header h1{font-size:clamp(30px,3vw,44px)}
 #studyClose{float:left}#studyBody{clear:both}
 #studyBody img,#studyBody canvas{display:block;object-fit:contain;max-height:53dvh;width:100%;margin:16px auto;background:#212423}
 #studyBody a{display:block;color:var(--green);text-align:left}
-#intro,#during{display:none}
+#tourOverlay,#during{display:none}
 @media screen{
 body.arrival{overflow:hidden;background:#142421}
 .arrival .scene{position:fixed;inset:0;z-index:20;width:100%;height:100dvh}
 .arrival #dpad,.arrival #pins,.arrival .clock{display:none!important}
-.arrival #intro{position:absolute;inset:0;background:linear-gradient(270deg,#071712e6,#0a1611a1 24%,#0a161113 61%),linear-gradient(0deg,#0c141397,transparent 37%);color:#fff5de;display:flex;align-items:flex-end;padding:6vh 5.7vw 10vh;z-index:3}
-#intro .sound{position:absolute;top:5vh;left:4vw;background:#13251fc9}
-#intro .kicker{color:#e8cb90;font-weight:bold;font-size:clamp(14px,1.2vw,21px)}
-#intro h1{font-size:clamp(48px,5.8vw,106px);font-weight:500;line-height:1.04;letter-spacing:-.025em;margin:2.5vh 0}
-#intro p{max-width:24em;line-height:1.6;font-size:clamp(16px,1.38vw,23px);color:#faf4e7}
-#intro .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4vh}
-#intro button{padding:11px 21px;font-size:1rem;border:1px solid #fff8e578;background:#16231d85;color:#fff9e8}
-#intro button:hover{border-color:#fff}
-#intro #playTour{background:#efd5a3;color:#132d25;font-weight:bold;min-width:156px}
+.arrival #tourOverlay{position:absolute;inset:0;background:linear-gradient(270deg,#071712e6,#0a1611a1 24%,#0a161113 61%),linear-gradient(0deg,#0c141397,transparent 37%);color:#fff5de;display:flex;align-items:flex-end;padding:6vh 5.7vw 10vh;z-index:3}
+#tourOverlay .sound{position:absolute;top:5vh;left:4vw;background:#13251fc9}
+#tourOverlay .kicker{color:#e8cb90;font-weight:bold;font-size:clamp(14px,1.2vw,21px)}
+#tourOverlay h1{font-size:clamp(48px,5.8vw,106px);font-weight:500;line-height:1.04;letter-spacing:-.025em;margin:2.5vh 0}
+#tourOverlay p{max-width:24em;line-height:1.6;font-size:clamp(16px,1.38vw,23px);color:#faf4e7}
+#tourOverlay .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4vh}
+#tourOverlay button{padding:11px 21px;font-size:1rem;border:1px solid #fff8e578;background:#16231d85;color:#fff9e8}
+#tourOverlay button:hover{border-color:#fff}
+#tourOverlay #playTour{background:#efd5a3;color:#132d25;font-weight:bold;min-width:156px}
 .flying #welcome{display:none}.flying #during{display:flex;align-items:center;gap:18px;background:#0a201cbf;padding:8px 16px}
-body.flying #intro{background:linear-gradient(0deg,#07130f99,transparent 19%);padding-bottom:4vh}
+body.flying #tourOverlay{background:linear-gradient(0deg,#07130f99,transparent 19%);padding-bottom:4vh}
 @media(max-width:700px){
-.arrival #intro{padding-bottom:6vh;background:linear-gradient(0deg,#081b17f7,#0d1d18ac 42%,transparent 84%)}
-#intro h1{font-size:clamp(39px,10.8vw,67px)}
-#intro button{font-size:15px;padding:10px 14px}
+.arrival #tourOverlay{padding-bottom:6vh;background:linear-gradient(0deg,#081b17f7,#0d1d18ac 42%,transparent 84%)}
+#tourOverlay h1{font-size:clamp(39px,10.8vw,67px)}
+#tourOverlay button{font-size:15px;padding:10px 14px}
 .scene{height:clamp(305px,82vw,440px)}.pin{font-size:11px;padding:3px 5px}.bar button{font-size:13px;padding:5px 7px}
 .dpad{transform:scale(.8);transform-origin:left bottom}
 }
-@media(max-height:510px){#intro h1{font-size:38px}#intro p{display:none}.arrival #intro{padding-bottom:5vh}}
+@media(max-height:510px){#tourOverlay h1{font-size:38px}#tourOverlay p{display:none}.arrival #tourOverlay{padding-bottom:5vh}}
 @media(prefers-reduced-motion:reduce){#playTour{display:none}}
 }
 .openings button{color:#fff4d6;background:#23433d;border-color:#859689}
 .openings button:hover,.bar button:hover{background:#3e6058}
-#intro button:focus:not(:focus-visible){outline:0}
-#intro .sound[aria-pressed=true]{background:#e6c98c;color:#0f2823}
-#intro #skipTour:focus{outline:none}
-#intro #skipTour:focus-visible{box-shadow:inset 0 -2px #f9de9f}
-@media(min-width:871px){.arrival #intro{background:linear-gradient(270deg,#081611f5,#0b1814b5 24%,#08160e00 59%),linear-gradient(0deg,#08161092,transparent 49%)}}
+#tourOverlay button:focus:not(:focus-visible){outline:0}
+#tourOverlay .sound[aria-pressed=true]{background:#e6c98c;color:#0f2823}
+#tourOverlay #skipTour:focus{outline:none}
+#tourOverlay #skipTour:focus-visible{box-shadow:inset 0 -2px #f9de9f}
+@media(min-width:871px){.arrival #tourOverlay{background:linear-gradient(270deg,#081611f5,#0b1814b5 24%,#08160e00 59%),linear-gradient(0deg,#08161092,transparent 49%)}}
 @media(max-width:700px){.clock{font-size:.76rem;padding:3px 5px}.clock button{font-size:.76rem}}
 .pin.wall-pin{padding:0;width:25px;height:25px;line-height:20px;background:#1b2b24bd;color:#fff4d9;border-radius:50%;font-size:16px}
 .pin.wall-pin[aria-pressed=true]{background:#e9d5a6;color:#111}
 body.flying #world{transition:opacity .48s ease}
 @media screen and (min-width:871px){body:not(.arrival) .clock{position:absolute;top:39px;bottom:auto;left:clamp(16px,3.4vw,58px)}header h1{max-width:calc(100% - 220px)}}
 @media screen and (max-width:870px){.clock{bottom:3px;left:4px}}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm 18mm;
+    @bottom-center { content: counter(page) " / " counter(pages); font: 9pt Arial, sans-serif; color: #505951; direction: ltr }
+  }
+  html, body, main, #report { margin: 0; padding: 0; height: auto; min-height: 0 }
+  #report { color: #182923; direction: rtl }
+  #report h1 { font-size: 21pt; line-height: 1.22 }
+  #report h2 { border-bottom: .7pt solid #a6b2a9; padding-bottom: 4pt; color: #184539; line-height: 1.26 }
+  #report h3 { margin: 8pt 0 2pt; color: #1b4e41; font-size: 11pt }
+  #report p { line-height: 1.46; margin-bottom: 5pt; orphans: 2; widows: 2 }
+  #report .catalogue-note { color: #526259; font-size: 9.5pt; padding-inline-start: 7pt; border-inline-start: 1.2pt solid #b7c3b7 }
+  #report .decision-log { break-before: page; margin-bottom: 0 }
+  #report .decision-log ol { margin-bottom: 0 }
+  #report .decision-log li { font-size: 9.5pt; line-height: 1.32; margin-bottom: 3pt }
+  #report figure { break-inside: avoid }
+  #report img { display: block }
+}

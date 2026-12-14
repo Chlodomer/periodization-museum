@@ -31,7 +31,7 @@
 <div class="layout">
 <section class="viewer" aria-label="סיור במוזיאון"><div class="bar"><strong id="position">מבואה</strong><div class="controls"><button id="tour">סיור פתיחה</button><button class="sound" aria-pressed="false">צליל כבוי</button><button id="guide">הדרכת פתיחה</button><button id="bench">ישיבה על הספסל</button><button id="back">חזרה לנקודה קודמת</button><button id="map" aria-pressed="false">מפה</button></div></div>
 <div class="scene" id="scene"><canvas id="world" tabindex="0" aria-label="סיור בגוף ראשון. חצים לתנועה ולסיבוב."></canvas><canvas id="planCanvas" hidden aria-label="מפת המוזיאון"></canvas><div id="pins"></div>
-<div id="intro" dir="rtl">
+<div id="tourOverlay" dir="rtl">
 <div id="welcome"><div class="kicker">מבוא לימי הביניים המוקדמים</div><h1>מוזיאון המודלים<br>התיקופיים</h1>
 <p>חמש גלריות. ארבעה מוצגים בכל גלריה. איך תספרו את סיפור המעבר לימי הביניים?</p>
 <div class="row"><button id="playTour" disabled>המודל בטעינה…</button><button id="skipTour">כניסה ישירה</button></div></div>
@@ -721,7 +721,10 @@ function prepareReport(){
     }else{
       const data=draft.rooms[id],g=galleries[id];
       blockText(visit,'כותרת הגלריה',galleryTitle(id));
-      data.slots.forEach((item,slot)=>blockText(visit,slotNames[slot]+' · '+g.objects[item][1],g.objects[item][2]));
+      data.slots.forEach((item,slot)=>{
+        visit.append(el('h3',slotNames[slot]+' · '+g.objects[item][1]),
+          el('p','מתוך קטלוג המוזיאון · '+g.objects[item][2],'catalogue-note'));
+      });
       blockText(visit,'נימוק להצבה',data.rationale.trim());
       blockText(visit,'מוצג שהושמט · '+g.objects[data.omitted][1],data.omission.trim());
     }
